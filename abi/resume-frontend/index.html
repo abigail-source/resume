@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume — Interactive CV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── NAVIGATION ──────────────────────────── -->
+<nav>
+  <div class="nav-brand">Interactive CV</div>
+  <ul class="nav-links">
+    <li><a onclick="scrollTo('about')">About</a></li>
+    <li><a onclick="scrollTo('experience')">Experience</a></li>
+    <li><a onclick="scrollTo('skills')">Skills</a></li>
+    <li><a onclick="scrollTo('education')">Education</a></li>
+    <li><a onclick="scrollTo('contact')">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-print" onclick="window.print()">Print PDF</button>
+    <button class="btn-edit" onclick="openEditor()">Edit Resume</button>
+  </div>
+</nav>
+
+<!-- ─── HERO ────────────────────────────────── -->
+<section class="hero" id="hero">
+  <div class="hero-bg-text" id="bgName">NAME</div>
+  <div class="hero-meta" id="heroMeta">Available for opportunities</div>
+  <h1 class="hero-name" id="heroName">Loading...</h1>
+  <p class="hero-tagline" id="heroTagline">Loading...</p>
+  <div class="hero-contacts" id="heroContacts"></div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ─── MAIN CONTENT ────────────────────────── -->
+<main>
+
+  <!-- 01 ABOUT -->
+  <section class="section" id="about">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2 class="section-title">About</h2>
+    </div>
+    <div class="section-line"></div>
+    <div class="about-layout">
+      <p class="about-text" id="aboutText">Loading...</p>
+      <div class="about-stats" id="aboutStats"></div>
+    </div>
+  </section>
+
+  <!-- 02 EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2 class="section-title">Experience</h2>
+    </div>
+    <div class="section-line"></div>
+    <div class="experience-grid" id="experienceList"></div>
+  </section>
+
+  <!-- 03 SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <h2 class="section-title">Skills</h2>
+    </div>
+    <div class="section-line"></div>
+    <div class="skills-grid" id="skillsList"></div>
+  </section>
+
+  <!-- 04 EDUCATION -->
+  <section class="section" id="education">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="section-line"></div>
+    <div class="education-grid" id="educationList"></div>
+  </section>
+
+  <!-- 05 CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <div class="section-line"></div>
+    <div class="contact-layout">
+      <div>
+        <p class="contact-intro" id="contactIntro">Loading...</p>
+        <ul class="contact-list" id="contactDetails"></ul>
+      </div>
+      <form class="contact-form" onsubmit="handleContact(event)">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" type="text" id="cName" required placeholder="Jane Smith">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" id="cEmail" required placeholder="jane@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" id="cMsg" rows="5" required
+                    placeholder="Tell me about the opportunity..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message</button>
+        <div class="form-success" id="formSuccess">Message saved! I'll be in touch soon.</div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footerText">Resume &mdash; Built with passion</footer>
+
+<!-- ─── EDITOR MODAL ─────────────────────────── -->
+<div class="modal-overlay" id="editorModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeEditor()">x Close</button>
+    <div class="modal-title">Resume Editor</div>
+    <div class="modal-subtitle">All changes are saved to your local database</div>
+
+    <div class="editor-tabs">
+      <button class="editor-tab active" onclick="switchTab('basics')">Basics</button>
+      <button class="editor-tab"        onclick="switchTab('experience')">Experience</button>
+      <button class="editor-tab"        onclick="switchTab('skills')">Skills</button>
+      <button class="editor-tab"        onclick="switchTab('education')">Education</button>
+      <button class="editor-tab"        onclick="switchTab('contact')">Contact</button>
+    </div>
+
+    <!-- BASICS PANEL -->
+    <div class="editor-panel active" id="panel-basics">
+      <div class="editor-field">
+        <label class="editor-label">Full Name</label>
+        <input class="editor-input" id="e-name" type="text">
+      </div>
+      <div class="editor-field">
+        <label class="editor-label">Title / Tagline</label>
+        <input class="editor-input" id="e-tagline" type="text">
+      </div>
+      <div class="editor-field">
+        <label class="editor-label">About Paragraph</label>
+        <textarea class="editor-textarea" id="e-about" rows="5"></textarea>
+      </div>
+      <div class="editor-field">
+        <label class="editor-label">Status (e.g. "Open to opportunities")</label>
+        <input class="editor-input" id="e-status" type="text">
+      </div>
+      <div>
+        <div class="entry-block-title"
+             style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;
+                    text-transform:uppercase;color:var(--accent);margin-bottom:1rem;">
+          Statistics (shown in About section)
+        </div>
+        <div id="stats-editor"></div>
+        <button class="btn-add" onclick="addStat()">+ Add Statistic</button>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE PANEL -->
+    <div class="editor-panel" id="panel-experience">
+      <div id="exp-editor"></div>
+      <button class="btn-add" onclick="addExperience()">+ Add Experience</button>
+    </div>
+
+    <!-- SKILLS PANEL -->
+    <div class="editor-panel" id="panel-skills">
+      <div id="skills-editor"></div>
+      <button class="btn-add" onclick="addSkillCategory()">+ Add Skill Category</button>
+    </div>
+
+    <!-- EDUCATION PANEL -->
+    <div class="editor-panel" id="panel-education">
+      <div id="edu-editor"></div>
+      <button class="btn-add" onclick="addEducation()">+ Add Education</button>
+    </div>
+
+    <!-- CONTACT PANEL -->
+    <div class="editor-panel" id="panel-contact">
+      <div class="editor-field">
+        <label class="editor-label">Contact Intro Text</label>
+        <textarea class="editor-textarea" id="e-contactintro" rows="3"></textarea>
+      </div>
+      <div class="entry-block-title"
+           style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;
+                  text-transform:uppercase;color:var(--accent);margin-bottom:1rem;">
+        Contact Details
+      </div>
+      <div id="contact-editor"></div>
+      <button class="btn-add" onclick="addContactItem()">+ Add Contact Item</button>
+    </div>
+
+    <div class="editor-actions">
+      <button class="btn-save" onclick="saveAll()">Save All Changes</button>
+      <button class="btn-cancel" onclick="closeEditor()">Cancel</button>
+      <span class="save-notice" id="saveNotice">Saved to database</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── DB LOG ───────────────────────────────── -->
+<div class="db-log" id="dbLog"></div>
+
+<!-- ─── APP SCRIPT ──────────────────────────── -->
+<script src="app.js"></script>
+
+</body>
+</html>
